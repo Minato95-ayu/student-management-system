@@ -1,0 +1,191 @@
+record Student.
+    id
+    name
+    age
+end.
+
+list db is.
+end.
+
+task add_student with id and name and age.
+    Student s is.
+        id id
+        name name
+        age age
+    end.
+    list temp is.
+        s
+    end.
+    db is db + temp.
+    show "=> Added Student: " + name.
+end.
+
+task update_student with target_id and new_name and new_age.
+    number found is 0.
+    for each s in db.
+        if id of s is equal to target_id.
+            name of s is new_name.
+            age of s is new_age.
+            found is 1.
+            show "=> Updated Student with ID " + target_id.
+        end.
+    end.
+    if found is equal to 0.
+        show "=> Student with ID " + target_id + " not found!".
+    end.
+end.
+
+task delete_student with target_id.
+    list new_db is.
+    end.
+    number found is 0.
+    for each s in db.
+        if id of s is equal to target_id.
+            found is 1.
+        else.
+            list temp is.
+                s
+            end.
+            new_db is new_db + temp.
+        end.
+    end.
+    db is new_db.
+    if found is equal to 1.
+        show "=> Deleted Student with ID " + target_id.
+    else.
+        show "=> Student with ID " + target_id + " not found!".
+    end.
+end.
+
+task search_student with target_id.
+    number found is 0.
+    for each s in db.
+        if id of s is equal to target_id.
+            show "=> Found Student - ID: " + id of s + ", Name: " + name of s + ", Age: " + age of s.
+            found is 1.
+        end.
+    end.
+    if found is equal to 0.
+        show "=> Student with ID " + target_id + " not found!".
+    end.
+end.
+
+task show_all.
+    show "--- Student Database ---".
+    number count is 0.
+    for each s in db.
+        show "ID: " + id of s + " | Name: " + name of s + " | Age: " + age of s.
+        count is count + 1.
+    end.
+    if count is equal to 0.
+        show "(Empty)".
+    end.
+    show "------------------------".
+end.
+
+task save_to_file with filename.
+    text data is "".
+    for each s in db.
+        data is data + id of s + "," + name of s + "," + age of s + "|".
+    end.
+    write data to filename.
+    show "=> Data successfully saved to " + filename.
+end.
+
+task load_from_file with filename.
+    try.
+        text data is read filename.
+        list records is.
+        end.
+        records is split_pipe of data.
+        list new_db is.
+        end.
+        for each rec in records.
+            list fields is.
+            end.
+            fields is split_comma of rec.
+            number i is 0.
+            text s_id is "".
+            text s_name is "".
+            text s_age is "".
+            
+            for each f in fields.
+                if i is equal to 0.
+                    s_id is f.
+                end.
+                if i is equal to 1.
+                    s_name is f.
+                end.
+                if i is equal to 2.
+                    s_age is f.
+                end.
+                i is i + 1.
+            end.
+            
+            Student s is.
+                id s_id
+                name s_name
+                age s_age
+            end.
+            list temp is.
+                s
+            end.
+            new_db is new_db + temp.
+        end.
+        db is new_db.
+        show "=> Data successfully loaded from " + filename.
+    catch.
+        show "=> Error: Could not load data from " + filename + ". File might not exist.".
+    end.
+end.
+
+show "====================================".
+show "   AAYU STUDENT MANAGEMENT SYSTEM   ".
+show "====================================".
+
+show "".
+show "[1] Adding Students...".
+run add_student with "101" and "Aman" and "20".
+run add_student with "102" and "Rohit" and "22".
+run add_student with "103" and "Sneha" and "21".
+
+show "".
+show "[2] Displaying all students...".
+run show_all.
+
+show "".
+show "[3] Updating Student 102...".
+run update_student with "102" and "Rohit Sharma" and "23".
+
+show "".
+show "[4] Searching for Student 103...".
+run search_student with "103".
+
+show "".
+show "[5] Deleting Student 101...".
+run delete_student with "101".
+
+show "".
+show "[6] Displaying all students after changes...".
+run show_all.
+
+show "".
+show "[7] Saving Database to File...".
+run save_to_file with "students.txt".
+
+show "".
+show "[8] Clearing current database and reloading from file...".
+list empty_list is.
+end.
+db is empty_list.
+run show_all.
+
+run load_from_file with "students.txt".
+
+show "".
+show "[9] Final Database Status...".
+run show_all.
+
+show "====================================".
+show "   TEST COMPLETED SUCCESSFULLY!     ".
+show "====================================".
