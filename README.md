@@ -1,37 +1,28 @@
-# Aayu Student Management System 🎓
+# Aayu Language 🚀
 
-Welcome to the **Student Management System** built entirely using **Aayu** – a custom, easy-to-read programming language!
+**Aayu** is a brand new, highly readable, intent-driven programming language designed to bridge the gap between human thought and executable code.
 
-This project serves as a powerful demonstration of the capabilities of the Aayu language, showcasing custom data structures (records), lists, loops, conditionals, tasks (functions), and file I/O operations.
+## 🧠 How it Works
 
-## ✨ Features
+Aayu follows a clean, modern compilation pipeline:
+**Human Intent** → **Aayu Code** → **AST (Abstract Syntax Tree)** → **Execution**
 
-- **Add Student**: Add a new student record (ID, Name, Age).
-- **Update Student**: Update details of an existing student using their ID.
-- **Delete Student**: Remove a student record from the system.
-- **Search Student**: Look up a student's information by their ID.
-- **Save to File**: Serialize and save the entire student database to a persistent text file (`students.txt`).
-- **Load from File**: Parse and load the database from a saved text file.
+The language features a custom lexer, parser, and interpreter, enabling features like structured records, variable declarations, loops, error handling, file I/O operations, and tasks (functions) in a natural syntax.
 
-## 🚀 Getting Started
+---
 
-### Prerequisites
+## 📂 Projects
 
-You need Python 3 installed on your machine to run the Aayu interpreter.
+### 1. Student Management System (Pure Aayu)
+This repository contains a fully functional **Student Management System** built entirely in **Pure Aayu** to demonstrate the language's core capabilities, including data manipulation and file persistence.
 
-### Running the System
+**Features Implemented:**
+- `Student` entity record definition.
+- Full CRUD operations (Add, View, Update, Delete) on student records.
+- Seamless File I/O for saving and loading the database from text files.
+- Loops, conditionals, and structured data handling.
 
-To run the Student Management System demo, simply use the `run.py` interpreter script with the `main.aayu` file:
-
-```bash
-python run.py main.aayu
-```
-
-## 🛠️ The Aayu Language
-
-This project uses the Aayu custom programming language. Here is a glimpse of Aayu's syntax used in this project:
-
-### Defining Records (Structures)
+#### Example: `Student` Record Definition
 ```aayu
 record Student.
     id
@@ -40,7 +31,7 @@ record Student.
 end.
 ```
 
-### Tasks (Functions) & Logic
+#### Example: Adding a Student in `main.aayu`
 ```aayu
 task add_student with id and name and age.
     Student s is.
@@ -54,17 +45,48 @@ task add_student with id and name and age.
     db is db + temp.
     show "=> Added Student: " + name.
 end.
+
+run add_student with "101" and "Aman" and "20".
 ```
 
-## 📂 Project Structure
+---
 
-- `main.aayu`: The core application logic for the Student Management System written in Aayu.
-- `lexer.py`: The lexical analyzer that breaks Aayu source code into tokens.
-- `parser.py`: Parses tokens into an Abstract Syntax Tree (AST).
-- `ast_nodes.py`: Defines the AST nodes for the Aayu language.
-- `interpreter.py`: The engine that evaluates and executes the AST.
-- `errors.py`: Custom error handling for Aayu runtime execution.
-- `run.py`: The entry point for executing Aayu files.
+## 🚀 Running the Project
+
+Ensure you have Python installed to run the Aayu interpreter.
+
+```bash
+python run.py main.aayu
+```
+
+**Expected Output:**
+```text
+====================================
+   AAYU STUDENT MANAGEMENT SYSTEM   
+====================================
+
+[1] Adding Students...
+=> Added Student: Aman
+=> Added Student: Rohit
+=> Added Student: Sneha
+
+[2] Displaying all students...
+--- Student Database ---
+ID: 101 | Name: Aman | Age: 20
+ID: 102 | Name: Rohit | Age: 22
+ID: 103 | Name: Sneha | Age: 21
+------------------------
+```
 
 ---
-*Created as a demonstration of the Aayu Programming Language.*
+
+## 🛠️ Future Roadmap (Phase 2)
+
+Aayu is rapidly evolving! The next steps for the language include:
+1. **Building more Real-World Projects:**
+   - E-Commerce Backend Demo
+   - Task Manager
+   - Mini Web Backend
+2. **Aayu Specification v1.0:** Freezing the syntax and features.
+3. **VS Code Extension:** Adding official syntax highlighting and IntelliSense for `.aayu` files.
+4. **GitHub Linguist PR:** Registering Aayu as an official GitHub language!
